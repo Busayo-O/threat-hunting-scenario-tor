@@ -27,7 +27,7 @@ Management suspects that some employees may be using TOR browsers to bypass netw
 
 ### 1. Searched the `DeviceFileEvents` Table
 
-Searched for any file that had the string "tor" in it and discovered what looks like the user "employee" downloaded a TOR installer, did something that resulted in many TOR-related files being copied to the desktop, and the creation of a file called `tor-shopping-list.txt` on the desktop at `2026-12-02T15:35:17 UTC` . These events began at `2026-12-02T15:15:28.3447538 UTC`.
+Searched for any file that had the string "tor" in it and discovered what looks like the user "employee" downloaded a TOR installer, did something that resulted in many TOR-related files being copied to the desktop, and the creation of a file called `tor-shopping-list.txt` on the desktop at `2026-12-02T15:35:17Z` . These events began at `2026-12-02T15:15:28.3447538Z`.
 
 **Query used to locate events:**
 
@@ -36,7 +36,7 @@ DeviceFileEvents
 | where DeviceName == "bu-vm-26"  
 | where InitiatingProcessAccountName == "labuser"  
 | where FileName contains "tor"  
-| where Timestamp >= datetime(2026-12-02 15:15:28.3447538)  
+| where Timestamp >= datetime(2026-12-02 15:15:28.3447538Z)  
 | order by Timestamp desc  
 | project Timestamp, DeviceName, ActionType, FileName, FolderPath, SHA256, Account = InitiatingProcessAccountName
 ```
@@ -46,7 +46,7 @@ DeviceFileEvents
 
 ### 2. Searched the `DeviceProcessEvents` Table
 
-Searched for any `ProcessCommandLine` that contained the string "tor-browser-windows-x86_64-portable-14.0.1.exe". Based on the logs returned, at `2026-12-02T15:16:19 UTC`, an employee on the "bu-vm-26" device ran the file `tor-browser-windows-x86_64-portable-16.0.3.exe` from their Downloads folder, using a command that triggered a silent installation.
+Searched for any `ProcessCommandLine` that contained the string "tor-browser-windows-x86_64-portable-16.0.3.exe". Based on the logs returned, at `2026-12-02T15:16:19Z`, an employee on the "bu-vm-26" device ran the file `tor-browser-windows-x86_64-portable-16.0.3.exe` from their Downloads folder, using a command that triggered a silent installation.
 
 **Query used to locate event:**
 
@@ -63,7 +63,7 @@ DeviceProcessEvents
 
 ### 3. Searched the `DeviceProcessEvents` Table for TOR Browser Execution
 
-Searched for any indication that user "labuser" actually opened the TOR browser. There was evidence that they did open it at `2024-11-08T22:17:21.6357935Z`. There were several other instances of `firefox.exe` (TOR) as well as `tor.exe` spawned afterwards.
+Searched for any indication that user "labuser" actually opened the TOR browser. There was evidence that they did open it at `2026-12-02T15:15:28.3447538Z`. There were several other instances of `firefox.exe` (TOR) as well as `tor.exe` spawned afterwards.
 
 **Query used to locate events:**
 
@@ -80,7 +80,7 @@ DeviceProcessEvents
 
 ### 4. Searched the `DeviceNetworkEvents` Table for TOR Network Connections
 
-Searched for any indication the TOR browser was used to establish a connection using any of the known TOR ports. At `2024-11-08T22:18:01.1246358Z`, an employee on the "threat-hunt-lab" device successfully established a connection to the remote IP address `176.198.159.33` on port `9001`. The connection was initiated by the process `tor.exe`, located in the folder `c:\users\employee\desktop\tor browser\browser\torbrowser\tor\tor.exe`. There were a couple of other connections to sites over port `443`.
+Searched for any indication the TOR browser was used to establish a connection using any of the known TOR ports. At `2026-12-02T15:17:52Z`, an employee on the "threat-hunt-lab" device successfully established a connection to the remote IP address `176.198.159.33` on port `9001`. The connection was initiated by the process `tor.exe`, located in the folder `c:\users\employee\desktop\tor browser\browser\torbrowser\tor\tor.exe`. There were a couple of other connections to sites over port `443`.
 
 **Query used to locate events:**
 
@@ -98,6 +98,36 @@ DeviceNetworkEvents
 ---
 
 ## Chronological Event Timeline 
+
+### Chronological Event Timeline
+
+All events occurred on **December 02, 2026** on device **bu-vm-26-** by user **labuser**.
+
+| Timestamp          | Event Type       | Description                                                                                                      |
+|--------------------|------------------|------------------------------------------------------------------------------------------------------------------|
+| 15:15:28 PM        | File Event       | TOR Browser installer renamed: `tor-browser-windows-x86_64-portable-16.0.3.exe` in `C:\Users\labuser\Downloads\` |
+| 15:16:19 PM        | Process Event    | TOR Browser installer process started (`tor-browser-windows-x86_64-portable-16.0.3.exe`)                          |
+| 15:16:19 PM        | File Event       | TOR Browser installer deleted from Downloads folder after execution                                              |
+| 15:16:25 PM        | Process Event    | Silent installation executed: `tor-browser-windows-x86_64-portable-15.0.3.exe /S`                                |
+| 15:16:45 PM        | Process          | The installer launches `firefox.exe` |
+| 15:17:03 PM        | Process          | `tor.exe` starts; SOCKS port 9150, control port 9151, `DisableNetwork 1` |
+| 15:17:21 PM        | Process          | `firefox.exe` relaunched from `explorer.exe` (second launch) |
+| 15:17:47 PM        | Process          | `firefox.exe` and `tor.exe` start again from `explorer.exe` (third launch, the session that was used) |
+| 15:17:48 PM        | Process          | Browser tabs are opened |
+| 15:17:52 PM        | Network          | First outbound `tor.exe` connection to a TOR relay (`87.229.85.197:9001`) |
+| 15:17:55 PM        | Network          | `tor.exe` connects to `85.190.99.111:9001` |
+| 15:18:16 PM        | Network          | Failed connection attempts to `155.4.42.208:9003` and `193.1.12.167:8443` |
+| 15:18:22 PM        | Network          | Successful connections to `51.91.241.137:9001`, `185.4.115.71:9001`, `64.65.0.100:443` and `85.23.8.178:443` |
+| 15:18:43 PM        | Network          | Three failed connection attempts (ports 993 and 9000) |
+| 15:19:23 PM        | Network          | Last event in the export: `185.4.115.71:9001` |
+| 15:23:58 PM        | Process          | Additional browser tabs are opened (tabs 9 and 10) |
+| 15:35:17 PM        | File             | `tor-shopping-list.txt.lnk` is created in the Recent folder by `explorer.exe` |
+| 15:35:43 PM        | File             | `New Text Document.txt` is created in the Desktop folder `tor-shopping-list.txt` |
+| 15:35:48 PM        | File             | The file is renamed to `file.txt` |
+| 15:35:50 PM        | Process          | Notepad opens `file.txt` |
+
+                                                   
+
 
 ### 1. File Download - TOR Installer
 
