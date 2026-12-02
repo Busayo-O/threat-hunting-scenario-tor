@@ -129,6 +129,59 @@ All events occurred on **December 02, 2026** on device **bu-vm-26-** by user **l
                                                   
 ---
 
+
+## Chronological Event Timeline 
+
+### 1. File Download - TOR Installer
+
+- **Timestamp:** 2026-12-02T15:15:28.3447538Z
+- **Event:** The installer file tor-browser-windows-x86_64-portable-16.0.3.exe was renamed in the Downloads folder of user "labuser". This is the first TOR-related event recorded. The download itself is not in the logs, because the VM was not yet reporting to Defender for Endpoint.
+- **Action:** File rename detected.
+- **File Path:** C:\Users\labuser\Downloads\tor-browser-windows-x86_64-portable-16.0.3.exe
+  
+### 2. Process Execution - TOR Browser Installation
+
+- **Timestamp:** 2026-12-02T15:16:19Z
+- **Event:** The user "labuser" ran tor-browser-windows-x86_64-portable-16.0.3.exe from explorer.exe. The command line contained no silent-install switch, so the installation was run interactively. The installer was deleted from Downloads at the same second, and TOR Browser files were extracted to the Desktop between 15:16:25Z and 15:17:00Z.
+- **Action:** Process creation detected.
+- **Command:** tor-browser-windows-x86_64-portable-16.0.3.exe
+- **File Path:** C:\Users\labuser\Downloads\tor-browser-windows-x86_64-portable-16.0.3.exe
+
+### 3. Process Execution - TOR Browser Launch
+
+- **Timestamp:** 2026-12-02T15:16:45Z
+- **Event:** The installer launched firefox.exe (TOR Browser). tor.exe started at 15:17:03Z with its SOCKS proxy on 127.0.0.1:9150 and DisableNetwork 1. The user then relaunched the browser from explorer.exe at 15:17:21Z and again at 15:17:47Z, when firefox.exe and tor.exe started for the session that was used. Additional browser tabs were opened between 15:17:48Z and 15:24:05Z.
+- **Action:** Process creation of TOR browser-related executables detected.
+- **File Path:** C:\Users\labuser\Desktop\Tor Browser\Browser\TorBrowser\Tor\tor.exe`
+
+### 4. Network Connection - TOR Network
+
+- **Timestamp:** 2026-12-02T15:17:52Z
+- **Event:** A network connection to IP 87.229.85.197 on port 9001 was established by tor.exe, confirming TOR network activity. This is the first outbound connection from tor.exe.
+- **Action:** Connection success.
+- **Process:** tor.exe
+- **File Path:** c:\users\labuser\desktop\tor browser\browser\torbrowser\tor\tor.exe
+
+### 5. Additional Network Connections - TOR Browser Activity
+
+- **Timestamps:**
+- 2026-12-02T15:17:55Z - Connected to 85.190.99.111 on port 9001.
+- 2026-12-02T15:18:16Z and 2026-12-02T15:18:19Z - Failed attempts to 155.4.42.208 on port 9003 and 193.1.12.167 on port 8443.
+- 2026-12-02T15:18:22Z - Connected to 51.91.241.137 on port 9001, 185.4.115.71 on port 9001, 64.65.0.100 on port 443, and 85.23.8.178 on port 443.
+- 2026-12-02T15:18:43Z - Three failed attempts, on ports 993 and 9000.
+- 2026-12-02T15:19:23Z - Connected to 185.4.115.71 on port 9001 (the last event in the export).
+- **Event:** Additional TOR relay connections were established, with some failed attempts, indicating ongoing activity by user "labuser" through the TOR browser.
+- **Action:** Multiple successful connections detected.
+  
+### 6. File Creation - TOR Shopping List
+
+- **Timestamp:** 2026-12-02T15:35:43Z
+- **Event:** The user "labuser" created a folder named tor-shopping-list.txt on the Desktop. A shortcut tor-shopping-list.txt.lnk was created in the Recent folder at 15:35:17Z, a new text document was created inside the folder at 15:35:43Z, and it was renamed to file.txt at 15:35:48Z. Notepad opened the file at 15:35:50Z.
+- **Action:** File creation, rename and open detected.
+- **File Path:** C:\Users\labuser\Desktop\tor-shopping-list.txt\file.txt
+
+---
+
 ## Summary
 
 The user "labuser" on the "bu-vm-26" device initiated and completed the installation of the TOR browser. They proceeded to launch the browser, establish connections within the TOR network, and created various files related to TOR on their desktop, including a file named `tor-shopping-list.txt`. This sequence of activities indicates that the user actively installed, configured, and used the TOR browser, likely for anonymous browsing purposes, with possible documentation in the form of the "shopping list" file.
